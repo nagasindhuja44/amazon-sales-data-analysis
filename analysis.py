@@ -84,7 +84,11 @@ df.drop(columns=["New", "PendingS"], inplace=True)
 print("\nRemoved Columns: New, PendingS")
 
 # Convert Date column into datetime format
-df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
+df["Date"] = pd.to_datetime(
+    df["Date"],
+    format="%m-%d-%y",
+    errors="coerce"
+)
 
 print("Date column converted successfully.")
 
